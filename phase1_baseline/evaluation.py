@@ -48,3 +48,15 @@ Phase 1 result: on a 7-train / 3-test split of 10 toy documents,
 baseline (majority class) accuracy = 0.33.
 Logistic regression + TF-IDF accuracy = <your number>.
 """
+
+"""
+Phase 1 result: on a 7-train / 3-test split of 10 toy documents,
+baseline (majority class) accuracy = 0.33.
+Logistic regression + TF-IDF accuracy = 0.33 — no improvement.
+
+Why: 10 toy documents and 12+ vocabulary features give the model
+too little signal to learn anything beyond the majority class.
+This is expected at this scale. The real test of this pipeline
+needs phase 0's labeled corpus (~300 real abstracts), where there's
+enough data for the model to actually separate from the baseline.
+"""
