@@ -14,7 +14,7 @@ print("Vocabulary:", vectorizer.vocabulary_)
 print("Matrix:")
 print(X.toarray())
 
-# toy labels: pretend "sat" means relevant, so docs 1 and 2 are relevant
+
 labels = [1, 1, 0]
 
 clf = LogisticRegression()

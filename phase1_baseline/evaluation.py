@@ -13,11 +13,11 @@ labels = [1, 1, 0, 0, 1, 0, 1, 1, 0, 0]
 
 y = np.array(labels)
 
-# split: 7 train, 3 test (never touched until the very end)
+
 train_docs, test_docs = docs[:7], docs[7:]
 y_train, y_test = y[:7], y[7:]
 
-# the baseline: always predict the majority class from training data
+
 majority_label = Counter(y_train).most_common(1)[0][0]
 baseline_preds = [majority_label] * len(y_test)
 baseline_acc = sum(p == t for p, t in zip(baseline_preds, y_test)) / len(y_test)
@@ -27,7 +27,7 @@ print("Baseline predictions:", baseline_preds)
 print("True test labels:", list(y_test))
 print("Baseline accuracy:", baseline_acc)
 
-# now fit TF-IDF and logistic regression on the SAME split
+
 vectorizer = TfidfVectorizer()
 X_train = vectorizer.fit_transform(train_docs)
 X_test = vectorizer.transform(test_docs)

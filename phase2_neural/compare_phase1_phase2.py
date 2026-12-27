@@ -1,4 +1,4 @@
-# fill NEURAL_ACC with the number mlp_real_data.py printed
+
 PHASE1_BASELINE = 0.690
 PHASE1_LOGREG = 0.973
 PHASE1_RF = 0.984

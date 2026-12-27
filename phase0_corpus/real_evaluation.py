@@ -18,14 +18,14 @@ def load_split(filename):
 train_docs, train_labels = load_split("phase0_corpus/train.csv")
 test_docs, test_labels = load_split("phase0_corpus/test.csv")
 
-# TF-IDF: fit on train only, transform both
+
 vectorizer = TfidfVectorizer(min_df=3, max_features=3000)
 X_train = vectorizer.fit_transform(train_docs)
 X_test = vectorizer.transform(test_docs)
 
 print(f"Vocabulary size: {len(vectorizer.vocabulary_)}")
 
-# honest baseline: always predict the majority class
+
 majority = Counter(train_labels).most_common(1)[0][0]
 baseline_preds = [majority] * len(test_labels)
 baseline_acc = sum(p == t for p, t in zip(baseline_preds, test_labels)) / len(test_labels)

@@ -17,7 +17,7 @@ print("Shape:", X.shape)
 
 y = np.array(labels)
 
-# first 6 documents train the classifier, last 4 calibrate the conformal wrapper
+
 X_train, y_train = X[:6], y[:6]
 X_cal, y_cal = X[6:], y[6:]
 
@@ -27,11 +27,11 @@ clf.fit(X_train, y_train)
 print("Train labels:", y_train)
 print("Calibration labels:", y_cal)
 
-# predicted probabilities for the calibration set
+
 probs_cal = clf.predict_proba(X_cal)
 print("Calibration probabilities:\n", probs_cal)
 
-# non-conformity score: 1 - probability the model gave to the TRUE label
+
 scores = []
 for i in range(len(y_cal)):
     true_label = y_cal[i]
@@ -41,7 +41,7 @@ for i in range(len(y_cal)):
 
 print("Non-conformity scores:", scores)
 
-# threshold for 90% coverage
+
 q = np.quantile(scores, 0.9)
 print("Threshold q:", q)
 
@@ -61,7 +61,7 @@ for i in range(len(X_cal)):
     pset = prediction_set(clf, X_cal[i], q)
     print(f"  true={y_cal[i]}, predicted set={pset}")
 
-# check the coverage guarantee
+
 covered = 0
 for i in range(len(X_cal)):
     pset = prediction_set(clf, X_cal[i], q)

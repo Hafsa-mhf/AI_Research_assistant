@@ -1,13 +1,13 @@
 import csv
 import random
 
-random.seed(42)  # fixed seed so the split is reproducible every time
+random.seed(42)  
 
 with open("phase0_corpus/raw_papers.csv", encoding="utf-8") as f:
     reader = csv.DictReader(f)
     rows = list(reader)
 
-# combine title + summary into one text field per document
+
 documents = []
 labels = []
 for r in rows:
@@ -17,12 +17,12 @@ for r in rows:
 
 print(f"Total documents: {len(documents)}")
 
-# shuffle both lists together, so text and label stay matched
+
 combined = list(zip(documents, labels))
 random.shuffle(combined)
 documents, labels = zip(*combined)
 
-# split: 60% train, 20% calibration, 20% test
+
 n = len(documents)
 n_train = int(n * 0.6)
 n_cal = int(n * 0.2)
