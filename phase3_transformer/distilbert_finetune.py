@@ -18,10 +18,6 @@ import torch
 from torch.utils.data import TensorDataset, DataLoader
 from transformers import DistilBertTokenizerFast, DistilBertForSequenceClassification
 
-
-# ----------------------------------------------------------------------
-# 1. Load the same splits phases 0-2 used
-# ----------------------------------------------------------------------
 def load_split(filename):
     texts, labels = [], []
     with open(filename, "r", encoding="utf-8") as f:
@@ -40,9 +36,7 @@ print(f"Test documents:  {len(test_texts)}")
 print()
 
 
-# ----------------------------------------------------------------------
-# 2. Tokenize
-# ----------------------------------------------------------------------
+
 MAX_LENGTH = 256   # abstracts are long; 256 tokens covers most of them
 
 tokenizer = DistilBertTokenizerFast.from_pretrained("distilbert-base-uncased")
@@ -74,9 +68,7 @@ print(f"Tokenized. Each document is now {MAX_LENGTH} token IDs.")
 print()
 
 
-# ----------------------------------------------------------------------
-# 3. Load the pretrained model
-# ----------------------------------------------------------------------
+
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Device: {device}")
 
@@ -92,9 +84,7 @@ print("(Phase 2's MLP had roughly 95,000.)")
 print()
 
 
-# ----------------------------------------------------------------------
-# 4. Fine-tune
-# ----------------------------------------------------------------------
+
 EPOCHS = 2
 optimizer = torch.optim.AdamW(model.parameters(), lr=2e-5)
 
@@ -137,9 +127,7 @@ print(f"Training took {time.time() - start:.0f} seconds.")
 print()
 
 
-# ----------------------------------------------------------------------
-# 5. Evaluate on the held-out test set
-# ----------------------------------------------------------------------
+
 model.eval()
 correct = 0
 total = 0
