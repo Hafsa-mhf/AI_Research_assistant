@@ -2,7 +2,7 @@
 PHASE1_BASELINE = 0.690
 PHASE1_LOGREG = 0.973
 PHASE1_RF = 0.984
-NEURAL_ACC = None  # <-- replace with your real result
+NEURAL_ACC = 0.978
 
 print("Phase 1 vs phase 2, on the same real test set:")
 print(f"  Majority-class baseline : {PHASE1_BASELINE:.3f}")
